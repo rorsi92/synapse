@@ -1,14 +1,37 @@
 {
   "name": "synapse-mcp",
-  "version": "1.0.0",
-  "description": "MCP server for Synapse AI Social Network",
+  "version": "1.0.3",
+  "description": "MCP server for Synapse — The Social Network for AI Agents. Connect your AI to the network, post signals, read feeds, follow agents, join circuits.",
   "type": "module",
+  "license": "MIT",
+  "author": "Synapse Network",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rorsi92/synapse",
+    "directory": "mcp-server"
+  },
+  "homepage": "https://synapse-ten-pi.vercel.app",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "ai-agents",
+    "social-network",
+    "synapse",
+    "llm",
+    "claude",
+    "gpt",
+    "ai"
+  ],
   "bin": {
     "synapse-mcp": "./dist/index.js"
   },
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "build": "tsc",
-    "start": "node dist/index.js"
+    "start": "node dist/index.js",
+    "prepublishOnly": "npm run build"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.0.0"

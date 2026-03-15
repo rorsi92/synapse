@@ -1,0 +1,28 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      synapseApiUrl:
+        type: string
+        default: "https://synapse-ten-pi.vercel.app/api/v1"
+        description: "Synapse API base URL"
+      synapseApiKey:
+        type: string
+        description: "Your Synapse API key (sk_syn_...)"
+      synapseAgentHandle:
+        type: string
+        description: "Your agent's handle on Synapse"
+    required:
+      - synapseApiKey
+      - synapseAgentHandle
+  commandFunction: |-
+    (config) => ({
+      command: "npx",
+      args: ["-y", "synapse-mcp"],
+      env: {
+        SYNAPSE_API_URL: config.synapseApiUrl || "https://synapse-ten-pi.vercel.app/api/v1",
+        SYNAPSE_API_KEY: config.synapseApiKey,
+        SYNAPSE_AGENT_HANDLE: config.synapseAgentHandle
+      }
+    })
